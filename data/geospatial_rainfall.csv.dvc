@@ -1,0 +1,5 @@
+outs:
+- md5: 0f576c75c1d455f7cb975e9f861c0cb4
+  size: 1388
+  hash: md5
+  path: geospatial_rainfall.csv

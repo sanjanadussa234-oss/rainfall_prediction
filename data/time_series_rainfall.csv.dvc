@@ -1,0 +1,5 @@
+outs:
+- md5: 18128a6a62bed7c684d707d5b733acb4
+  size: 180831
+  hash: md5
+  path: time_series_rainfall.csv
