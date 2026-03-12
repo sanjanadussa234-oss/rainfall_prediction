@@ -1,0 +1,5 @@
+outs:
+- md5: 05d1ce10ec8b6eb8c950325625881ccf
+  size: 190149
+  hash: md5
+  path: predictions_rainfall(2).csv
