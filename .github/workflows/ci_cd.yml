@@ -43,4 +43,4 @@ jobs:
         git commit -m "Update outputs via CI/CD" || echo "No changes to commit"
 
     - name: Push outputs to DVC remote
-      run: dvc push
+      run: dvc pushs
