@@ -1,0 +1,5 @@
+outs:
+- md5: 218a08d85a6ea7bbe322ad53af5492e5
+  size: 14223061
+  hash: md5
+  path: rainfall_model.json
