@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/dussaswamy/Documents/MIT/SEM2/LP/rainfall_prediction/mlruns/550307721657904569/2115c5ebd02d40c38b844099e54a82f8/artifacts
+end_time: 1774844292105
+entry_point_name: ''
+experiment_id: '550307721657904569'
+lifecycle_stage: active
+run_id: 2115c5ebd02d40c38b844099e54a82f8
+run_name: inquisitive-vole-26
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1774844283466
+status: 3
+tags: []
+user_id: dussaswamy

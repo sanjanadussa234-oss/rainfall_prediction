@@ -15,6 +15,9 @@ from xgboost import XGBRegressor
 import mlflow
 import mlflow.sklearn
 
+mlflow.set_tracking_uri("file:./mlruns")
+mlflow.set_experiment("Rainfall Prediction")
+
 # ==============================
 # 2. Load Dataset
 # ==============================
@@ -36,6 +39,10 @@ X = df[features]
 y = df[target]
 
 X = pd.get_dummies(X, columns=['Location'], drop_first=True)
+import json
+
+with open("models/columns.json", "w") as f:
+    json.dump(list(X.columns), f)
 X['RainToday'] = X['RainToday'].map({'Yes':1,'No':0})
 
 # ==============================
@@ -49,6 +56,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 # 5. MLflow Experiment & Training
 # ==============================
 with mlflow.start_run():
+    
     # Initialize model
     model = XGBRegressor(
         n_estimators=800,
@@ -63,7 +71,26 @@ with mlflow.start_run():
     )
     
     # Train
-    model.fit(X_train, y_train)
+    model.fit(
+        X_train, y_train,
+        eval_set=[(X_train, y_train), (X_test, y_test)],
+        verbose=False
+    )
+
+    # ==============================
+    # Save Loss Curve (Epoch-wise)
+    # ==============================
+    results = model.evals_result()
+
+    train_loss = results['validation_0']['rmse']
+    val_loss = results['validation_1']['rmse']
+
+    loss_df = pd.DataFrame({
+        "Train Loss": train_loss,
+        "Validation Loss": val_loss
+    })
+
+    loss_df.to_csv("data/loss_curve.csv", index=False)
     
     # Predict
     y_pred = model.predict(X_test)
@@ -84,8 +111,7 @@ with mlflow.start_run():
     
     print(f"MLflow run complete. MSE={mse}, R2={r2}")
 
-    # Example for Keras model
-from tensorflow.keras.models import load_model
+    
 
 # After training your model (let’s say it’s called 'model')
 import os

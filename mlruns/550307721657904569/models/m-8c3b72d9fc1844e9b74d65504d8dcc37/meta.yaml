@@ -1,0 +1,10 @@
+artifact_location: file:///Users/dussaswamy/Documents/MIT/SEM2/LP/rainfall_prediction/mlruns/550307721657904569/models/m-8c3b72d9fc1844e9b74d65504d8dcc37/artifacts
+creation_timestamp: 1774844289280
+experiment_id: '550307721657904569'
+last_updated_timestamp: 1774844292101
+model_id: m-8c3b72d9fc1844e9b74d65504d8dcc37
+model_type: null
+name: xgboost_rainfall_model
+source_run_id: 2115c5ebd02d40c38b844099e54a82f8
+status: 2
+status_message: null
